@@ -18,11 +18,15 @@
     "gulp": "^5.0.1"
   },
   "devDependencies": {
-    "concurrently": "^10.0.6",
+    "concurrently": "^10.1.0",
     "pa11y-ci": "^5.0.0",
     "taze": "^21.3.0"
   },
+  "overrides": {
+    "postcss": "^8.5.34"
+  },
   "allowScripts": {
-    "puppeteer@25.13.0": true
+    "fsevents@2.3.3": true,
+    "puppeteer@25.19.0": true
   }
 }

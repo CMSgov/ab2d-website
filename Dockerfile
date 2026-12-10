@@ -13,7 +13,7 @@ COPY gulpfile.js ./
 RUN npm run assets:build
 
 
-FROM ruby:4.0.7 AS ruby-build
+FROM ruby:4.0.10 AS ruby-build
 ARG BASE_PATH
 
 RUN bundle config --global frozen 1
@@ -33,7 +33,7 @@ FROM scratch AS export
 COPY --from=ruby-build /usr/app/_site /
 
 
-FROM nginx:1.31.6-alpine
+FROM nginx:1.31.8-alpine
 
 COPY --from=ruby-build /usr/app/_site /usr/share/nginx/html
 EXPOSE 80
