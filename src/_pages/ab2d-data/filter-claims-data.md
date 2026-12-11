@@ -54,13 +54,11 @@ The _since and _until parameters filter claims data by the date it was last upda
 * You can use the parameters separately or together.
 * Dates must use the [ISO datetime format](https://en.wikipedia.org/wiki/ISO_8601) (yyyy-mm-dd'T'hh:mm:ss\[+\|-\]hh:mm).
   * **Sample date:** July 1, 2026, 12:00 PM Eastern Daylight Time
-  * **Formatted sample:** 2026-07-01T12:00:00.000-04:00
-* ISO 8601 dates include colons (:) and for some time zones, plus signs (+). These characters must be percent-encoded in a URL. The percent-encoded example below also encodes the equal sign (=) and ampersand (&) in the query string.
-  * Invalid example of an unencoded URL with both _since and _until parameters:
-  `https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/$export?_since=2023-06-15T00:00:00.000-05:00&_until=2024-06-15T00:00:00.000-05:00`
-  * Valid example of a percent-encoded URL with both _since and _until parameters:
-  `https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/$export?_since%3D2023-06-15T00%3A00%3A00.000-05%3A00%26_until%3D2024-06-15T00%3A00%3A00.000-05%3A00`
-  * Read more about percent-encoding [here](https://developer.mozilla.org/en-US/docs/Glossary/Percent-encoding).
+  * **Formatted sample:** 2026-07-01T12:00:00-04:00
+* If your time zone offset includes a plus sign, such as `+02:00`, it must be encoded like so: `%2B02:00`.
+  * Example of a URL with an encoded plus sign in both the _since and _until parameters:
+  `https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/$export?_since=2026-04-10T00:00:00%2B02:00&_until=2026-08-10T00:00:00%2B02:00`
+  * Read more about [percent-encoding](https://developer.mozilla.org/en-US/docs/Glossary/Percent-encoding).
 
 ### Date limitations for the _since parameter
 
@@ -75,86 +73,86 @@ The latest possible date you can retrieve data for is the current date. If no _u
 
 ### Date limitations when using the _since and _until parameters together
 
-Use the _since and _until parameters together to specify a date range (i.e., to export data since \[a date\] until \[a date\]). If you accidentally enter a _since date that falls after the _until date, the job will fail.
+Use the _since and _until parameters together to specify a date range (i.e., to export data since one date until another). If you accidentally enter a _since date that falls after the _until date, the job will fail.
 
-Default behaviors with the _since and _until parameters together
+### Examples of parameter behavior
 
-<div class="overflow-x-auto" tabindex="0">
-    <table class="usa-table usa-table--stacked usa-table--borderless width-full">
-    <thead>
-        <tr>
-        <th style="white-space: nowrap;">_since</th>
-        <th style="white-space: nowrap;">_until</th>
-        <th style="white-space: nowrap;">Resulting date range</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-        <td data-label="_since">Not set</td>
-        <td data-label="_until">Not set</td>
-        <td data-label="Resulting date range">From your organization's attestation date to current date
-         (<strong class="text-secondary-dark">Not recommended:</strong> large amounts of data will be exported and could cause your job to timeout).</td>
-        </tr>
-        <tr>
-        <td data-label="_since">2026-03-26</td>
-        <td data-label="_until">Not set</td>
-        <td data-label="Resulting date range">From March 26, 2026 or your organization's attestation date, whichever is later, to current date. (<strong class="text-secondary-dark">Not recommended:</strong> all data from 3/26 onward will be exported. Setting an explicit _until date with every query will export a manageable amount of data)</td>
-        </tr>
-        <tr>
-        <td data-label="_since">2026-01-26</td>
-        <td data-label="_until">Not set</td>
-        <td data-label="Resulting date range">From January 26, 2026 or your organization's attestation date, whichever is later, to current date (<strong class="text-secondary-dark">Not recommended:</strong> large amounts of data will be exported and could cause your job to timeout).</td>
-        </tr>
-        <tr>
-        <td data-label="_since">Not set</td>
-        <td data-label="_until">2026-09-01</td>
-        <td data-label="Resulting date range">From your organization's attestation date to September 1, 2026 (<strong class="text-secondary-dark">Not recommended:</strong> large amounts of data will be exported and could cause your job to timeout).</td>
-        </tr>
-        <tr>
-        <td data-label="_since">2026-03-26</td>
-        <td data-label="_until">2026-09-01</td>
-        <td data-label="Resulting date range">From March 26, 2026 to September 1, 2026 (<strong class="text-green">Recommended:</strong> Using a _since date on March 26th or after and setting an explicit _until date will export a manageable amount of data.)</td>
-        </tr>
-    </tbody>
-    </table>
-</div>
+<h4 id="recommended" class="display-flex flex-align-center" style="gap: 0.25rem;">
+{% include sprite.html icon="check_circle" size="3" class="text-middle text-green" %}
+<span>Recommended</span>
+</h4>
+
+**Why:** Using a _since date and setting an explicit _until date will export a manageable amount of data.
+
+* **_since:** March 26, 2026
+* **_until:** September 1, 2026
+* **Resulting date range:** From March 26, 2026 to September 1, 2026
+{:.usa-list--unstyled style="margin-top: 1rem;"}
+
+<h4 id="not-recommended" class="display-flex flex-align-center" style="gap: 0.25rem;">
+{% include sprite.html icon="warning" size="3" class="text-middle text-warning-dark" %}
+<span>Not recommended</span>
+</h4>
+
+**Why:** Large amounts of data will be exported and cause your job to time out.
+
+* **_since:** *Not set*
+* **_until:** *Not set*
+* **Resulting date range:** From your organization's attestation date to the current date
+{:.usa-list--unstyled style="margin-top: 2rem;"}
+
+* **_since:** January 26, 2026
+* **_until:** *Not set*
+* **Resulting date range:** From January 26, 2026 or your organization's attestation date, whichever is later, to the current date
+{:.usa-list--unstyled style="margin-top: 2rem;"}
+
+* **_since:** *Not set*
+* **_until:** September 1, 2026
+* **Resulting date range:** From your organization's attestation date to September 1, 2026
+{:.usa-list--unstyled style="margin-top: 2rem;"}
 
 {:.margin-bottom-4}
 ### Examples of valid and invalid values
 
-{% include alert.html variant="success" heading='<h4 class="font-sans-md text-bold line-height-sans-2">Valid values</h4>' classNames="measure-6 margin-bottom-3" %}
+<h4 id="valid-values" class="display-flex flex-align-center" style="gap: 0.25rem;">
+{% include sprite.html icon="check_circle" size="3" class="text-middle text-green" %}
+<span>Valid values</span>
+</h4>
 
-* {:.padding-left-2 .border-left-1 .border-gray-10 .padding-top-05} `?_since%3D2026-04-10T03%3A00%3A00-04%3A00%26_until%3D2026-08-10T06%3A00%3A00-04%3A00`
+* `?_since=2026-04-10T00:00:00-04:00&_until=2026-08-10T00:00:00-04:00`
+* **Why:** The _until datetime is after the _since datetime. Both datetimes follow the ISO format and include time zones.
+{:.usa-list--unstyled style="margin-top: 1rem;"}
 
-  The _until datetime is after the _since datetime. Both datetimes follow the ISO format and include time zones.
-{:.usa-list .usa-list--unstyled style="margin-bottom: 2rem;"}
+<h4 id="invalid-values-but-the-job-still-runs" class="display-flex flex-align-center" style="gap: 0.25rem;">
+{% include sprite.html icon="warning" size="3" class="text-middle text-warning-dark" %}
+<span>Invalid values, but the job still runs</span>
+</h4>
 
-{% include alert.html variant="warning" heading='<h4 class="font-sans-md text-bold line-height-sans-2">Invalid values, but the job still runs</h4>' classNames="measure-6 margin-bottom-3" %}
+* `?_since=2026-04-10T00:00:00-04:00&_until=3000-10-10T00:00:00-04:00`
+* **Why:** The _until datetime is in the future. The job runs, and the value is replaced with the current date.
+{:.usa-list--unstyled style="margin-top: 1rem;"}
 
-* {:.padding-left-2 .border-left-1 .border-gray-10 .padding-top-05} `?_since%3D2026-04-10T16%3A00%3A00%2B00%3A00%26_until%3D3000-10-10T16%3A00%3A00%2B00%3A00`
+<h4 id="invalid-values-the-job-fails-or-returns-no-data" class="display-flex flex-align-center" style="gap: 0.25rem;">
+{% include sprite.html icon="error" size="3" class="text-middle text-error-dark" %}
+<span>Invalid values, the job fails or returns no data</span>
+</h4>
 
-  The _until datetime is in the future. The job runs, and the value is replaced with the current date.
-{:.usa-list .usa-list--unstyled style="margin-bottom: 2rem;"}
+* `?_since=2026-04-10T00:00:00&_until=2026-04-20T00:00:00`
+* **Why:** The datetimes have no time zone.
+{:.usa-list--unstyled style="margin-top: 1rem;"}
 
-{% include alert.html variant="error" heading='<h4 class="font-sans-md text-bold line-height-sans-2">Invalid values, the job fails or returns no data</h4>' classNames="measure-6 margin-bottom-3" %}
-
-* {:.padding-left-2 .border-left-1 .border-gray-10 .padding-top-05} `?_since%3D2026-04-10T00%3A00%3A00%26_until%3D2026-04-20T00%3A00%3A00`
-
-  The datetimes have no time zone.
-
-* {:.padding-left-2 .border-left-1 .border-gray-10 .padding-top-05} `?_since%3D2026-08-10T09%3A00%3A00-04%3A00%26_until%3D2026-04-10T07%3A00%3A00-04%3A00`
-
-  The _until datetime is before the _since datetime.
-{:.usa-list .usa-list--unstyled style="margin-bottom: 2rem;"}
+* `?_since=2026-08-10T00:00:00-04:00&_until=2026-04-10T00:00:00-04:00`
+* **Why:** The _until datetime is before the _since datetime.
+{:.usa-list--unstyled style="margin-top: 2rem;"}
 
 ### Example requests
 
 #### Using the _since parameter only
 
-`GET /api/v3/fhir/Patient/$export?_since=2026-07-01T00%3A00%3A00.000-04%3A00`
+`GET /api/v3/fhir/Patient/$export?_since=2026-07-01T00:00:00-04:00`
 
 {% capture curlSnippet %}{% raw %}
-curl -i "https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/\$export?_since=2026-07-01T00%3A00%3A00.000-04%3A00" \
+curl -i "https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/\$export?_since=2026-07-01T00:00:00-04:00" \
     -H "Accept: application/fhir+json" \
     -H "Prefer: respond-async" \
     -H "Authorization: Bearer ${BEARER_TOKEN}"
@@ -163,10 +161,10 @@ curl -i "https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/\$export?_since=2026-0
 
 #### Using the _until parameter only
 
-`GET /api/v3/fhir/Patient/$export?_until=2026-09-01T00%3A00%3A00.000-04%3A00`
+`GET /api/v3/fhir/Patient/$export?_until=2026-09-01T00:00:00-04:00`
 
 {% capture curlSnippet %}{% raw %}
-curl -i "https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/\$export?_until=2026-09-01T00%3A00%3A00.000-04%3A00" \
+curl -i "https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/\$export?_until=2026-09-01T00:00:00-04:00" \
     -H "Accept: application/fhir+json" \
     -H "Prefer: respond-async" \
     -H "Authorization: Bearer ${BEARER_TOKEN}"
@@ -175,10 +173,10 @@ curl -i "https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/\$export?_until=2026-0
 
 #### Using both the _since and _until parameters
 
-`GET /api/v3/fhir/Patient/$export?_since=2026-04-01T00%3A00%3A00.000-04%3A00&_until=2026-09-01T00%3A00%3A00.000-04%3A00`
+`GET /api/v3/fhir/Patient/$export?_since=2026-04-01T00:00:00-04:00&_until=2026-09-01T00:00:00-04:00`
 
 {% capture curlSnippet %}{% raw %}
-curl -i "https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/\$export?_since=2026-04-01T00%3A00%3A00.000-04%3A00&_until=2026-09-01T00%3A00%3A00.000-04%3A00" \
+curl -i "https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/\$export?_since=2026-04-01T00:00:00-04:00&_until=2026-09-01T00:00:00-04:00" \
     -H "Accept: application/fhir+json" \
     -H "Prefer: respond-async" \
     -H "Authorization: Bearer ${BEARER_TOKEN}"
