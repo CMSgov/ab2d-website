@@ -86,20 +86,10 @@ Use the _since and _until parameters together to specify a date range (i.e., to 
 
 **Why:** Using a _since date and setting an explicit _until date will export a manageable amount of data.
 
-<dl>
-  <div>
-    <dt class="display-inline"><b>_since:</b></dt>
-    <dd class="display-inline margin-0"><time datetime="2026-03-26">2026-03-26</time></dd>
-  </div>
-  <div class="margin-top-05">
-    <dt class="display-inline"><b>_until:</b></dt>
-    <dd class="display-inline margin-0"><time datetime="2026-09-01">2026-09-01</time></dd>
-  </div>
-  <div class="margin-top-05">
-    <dt class="display-inline"><b>Resulting date range:</b></dt>
-    <dd class="display-inline margin-0">From <time datetime="2026-03-26">March 26, 2026</time> to <time datetime="2026-09-01">September 1, 2026</time></dd>
-  </div>
-</dl>
+* **_since:** March 26, 2026
+* **_until:** September 1, 2026
+* **Resulting date range:** From March 26, 2026 to September 1, 2026
+{:.usa-list--unstyled style="margin-top: 1rem;"}
 
 <h4 id="not-recommended" class="display-flex flex-align-center" style="gap: 0.25rem;">
 {% include sprite.html icon="warning" size="3" class="text-middle text-warning-dark" %}
@@ -108,56 +98,20 @@ Use the _since and _until parameters together to specify a date range (i.e., to 
 
 **Why:** Large amounts of data will be exported and cause your job to time out.
 
-<ul class="usa-list--unstyled">
-  <li class="margin-top-4">
-    <dl>
-      <div>
-        <dt class="display-inline"><b>_since:</b></dt>
-        <dd class="display-inline margin-0"><i>Not set</i></dd>
-      </div>
-      <div class="margin-top-05">
-        <dt class="display-inline"><b>_until:</b></dt>
-        <dd class="display-inline margin-0"><i>Not set</i></dd>
-      </div>
-      <div class="margin-top-05">
-        <dt class="display-inline"><b>Resulting date range:</b></dt>
-        <dd class="display-inline margin-0">From your organization's attestation date to the current date</dd>
-      </div>
-    </dl>
-  </li>
-  <li class="margin-top-4">
-    <dl>
-      <div>
-        <dt class="display-inline"><b>_since:</b></dt>
-        <dd class="display-inline margin-0"><time datetime="2026-01-26">2026-01-26</time></dd>
-      </div>
-      <div class="margin-top-05">
-        <dt class="display-inline"><b>_until:</b></dt>
-        <dd class="display-inline margin-0"><i>Not set</i></dd>
-      </div>
-      <div class="margin-top-05">
-        <dt class="display-inline"><b>Resulting date range:</b></dt>
-        <dd class="display-inline margin-0">From <time datetime="2026-01-26">January 26, 2026</time> or your organization's attestation date, whichever is later, to the current date</dd>
-      </div>
-    </dl>
-  </li>
-  <li class="margin-top-4">
-    <dl>
-      <div>
-        <dt class="display-inline"><b>_since:</b></dt>
-        <dd class="display-inline margin-0"><i>Not set</i></dd>
-      </div>
-      <div class="margin-top-05">
-        <dt class="display-inline"><b>_until:</b></dt>
-        <dd class="display-inline margin-0"><time datetime="2026-09-01">2026-09-01</time></dd>
-      </div>
-      <div class="margin-top-05">
-        <dt class="display-inline"><b>Resulting date range:</b></dt>
-        <dd class="display-inline margin-0">From your organization's attestation date to <time datetime="2026-09-01">September 1, 2026</time></dd>
-      </div>
-    </dl>
-  </li>
-</ul>
+* **_since:** *Not set*
+* **_until:** *Not set*
+* **Resulting date range:** From your organization's attestation date to the current date
+{:.usa-list--unstyled style="margin-top: 2rem;"}
+
+* **_since:** January 26, 2026
+* **_until:** *Not set*
+* **Resulting date range:** From January 26, 2026 or your organization's attestation date, whichever is later, to the current date
+{:.usa-list--unstyled style="margin-top: 2rem;"}
+
+* **_since:** *Not set*
+* **_until:** September 1, 2026
+* **Resulting date range:** From your organization's attestation date to September 1, 2026
+{:.usa-list--unstyled style="margin-top: 2rem;"}
 
 {:.margin-bottom-4}
 ### Examples of valid and invalid values
@@ -167,64 +121,31 @@ Use the _since and _until parameters together to specify a date range (i.e., to 
 <span>Valid values</span>
 </h4>
 
-<dl>
-  <div>
-    <dt class="usa-sr-only">Value:</dt>
-    <dd class="display-inline margin-0"><code>?_since%3D2026-04-10T03%3A00%3A00-04%3A00%26_until%3D2026-08-10T06%3A00%3A00-04%3A00</code></dd>
-  </div>
-  <div class="margin-top-05">
-    <dt class="display-inline"><b>Why:</b></dt>
-    <dd class="display-inline margin-0">The _until datetime is after the _since datetime. Both datetimes follow the ISO format and include time zones.</dd>
-  </div>
-</dl>
+* `?_since%3D2026-04-10T03%3A00%3A00-04%3A00%26_until%3D2026-08-10T06%3A00%3A00-04%3A00`
+* **Why:** The _until datetime is after the _since datetime. Both datetimes follow the ISO format and include time zones.
+{:.usa-list--unstyled style="margin-top: 1rem;"}
 
 <h4 id="invalid-values-but-the-job-still-runs" class="display-flex flex-align-center" style="gap: 0.25rem;">
 {% include sprite.html icon="warning" size="3" class="text-middle text-warning-dark" %}
 <span>Invalid values, but the job still runs</span>
 </h4>
 
-<dl>
-  <div>
-    <dt class="usa-sr-only">Value:</dt>
-    <dd class="display-inline margin-0"><code>?_since%3D2026-04-10T16%3A00%3A00%2B00%3A00%26_until%3D3000-10-10T16%3A00%3A00%2B00%3A00</code></dd>
-  </div>
-  <div class="margin-top-05">
-    <dt class="display-inline"><b>Why:</b></dt>
-    <dd class="display-inline margin-0">The _until datetime is in the future. The job runs, and the value is replaced with the current date.</dd>
-  </div>
-</dl>
+* `?_since%3D2026-04-10T16%3A00%3A00%2B00%3A00%26_until%3D3000-10-10T16%3A00%3A00%2B00%3A00`
+* **Why:** The _until datetime is in the future. The job runs, and the value is replaced with the current date.
+{:.usa-list--unstyled style="margin-top: 1rem;"}
 
 <h4 id="invalid-values-the-job-fails-or-returns-no-data" class="display-flex flex-align-center" style="gap: 0.25rem;">
 {% include sprite.html icon="error" size="3" class="text-middle text-error-dark" %}
 <span>Invalid values, the job fails or returns no data</span>
 </h4>
 
-<ul class="usa-list--unstyled">
-  <li class="margin-top-4">
-    <dl>
-      <div>
-        <dt class="usa-sr-only">Value:</dt>
-        <dd class="display-inline margin-0"><code>?_since%3D2026-04-10T00%3A00%3A00%26_until%3D2026-04-20T00%3A00%3A00</code></dd>
-      </div>
-      <div class="margin-top-05">
-        <dt class="display-inline"><b>Why:</b></dt>
-        <dd class="display-inline margin-0">The datetimes have no time zone.</dd>
-      </div>
-    </dl>
-  </li>
-  <li class="margin-top-4">
-    <dl>
-      <div>
-        <dt class="usa-sr-only">Value:</dt>
-        <dd class="display-inline margin-0"><code>?_since%3D2026-08-10T09%3A00%3A00-04%3A00%26_until%3D2026-04-10T07%3A00%3A00-04%3A00</code></dd>
-      </div>
-      <div class="margin-top-05">
-        <dt class="display-inline"><b>Why:</b></dt>
-        <dd class="display-inline margin-0">The _until datetime is before the _since datetime.</dd>
-      </div>
-    </dl>
-  </li>
-</ul>
+* `?_since%3D2026-04-10T00%3A00%3A00%26_until%3D2026-04-20T00%3A00%3A00`
+* **Why:** The datetimes have no time zone.
+{:.usa-list--unstyled style="margin-top: 1rem;"}
+
+* `?_since%3D2026-08-10T09%3A00%3A00-04%3A00%26_until%3D2026-04-10T07%3A00%3A00-04%3A00`
+* **Why:** The _until datetime is before the _since datetime.
+{:.usa-list--unstyled style="margin-top: 2rem;"}
 
 ### Example requests
 
