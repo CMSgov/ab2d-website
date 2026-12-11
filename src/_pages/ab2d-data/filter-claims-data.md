@@ -54,13 +54,11 @@ The _since and _until parameters filter claims data by the date it was last upda
 * You can use the parameters separately or together.
 * Dates must use the [ISO datetime format](https://en.wikipedia.org/wiki/ISO_8601) (yyyy-mm-dd'T'hh:mm:ss\[+\|-\]hh:mm).
   * **Sample date:** July 1, 2026, 12:00 PM Eastern Daylight Time
-  * **Formatted sample:** 2026-07-01T12:00:00.000-04:00
-* ISO 8601 dates include colons (:) and for some time zones, plus signs (+). These characters must be percent-encoded in a URL. The percent-encoded example below also encodes the equal sign (=) and ampersand (&) in the query string.
-  * Invalid example of an unencoded URL with both _since and _until parameters:
-  `https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/$export?_since=2023-06-15T00:00:00.000-05:00&_until=2024-06-15T00:00:00.000-05:00`
-  * Valid example of a percent-encoded URL with both _since and _until parameters:
-  `https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/$export?_since%3D2023-06-15T00%3A00%3A00.000-05%3A00%26_until%3D2024-06-15T00%3A00%3A00.000-05%3A00`
-  * Read more about percent-encoding [here](https://developer.mozilla.org/en-US/docs/Glossary/Percent-encoding).
+  * **Formatted sample:** 2026-07-01T12:00:00-04:00
+* If your time zone offset includes a plus sign, such as `+02:00`, it must be encoded like so: `%2B02:00`.
+  * Example of a URL with an encoded plus sign in both the _since and _until parameters:
+  `https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/$export?_since=2026-04-10T00:00:00%2B02:00&_until=2026-08-10T00:00:00%2B02:00`
+  * Read more about [percent-encoding](https://developer.mozilla.org/en-US/docs/Glossary/Percent-encoding).
 
 ### Date limitations for the _since parameter
 
@@ -121,7 +119,7 @@ Use the _since and _until parameters together to specify a date range (i.e., to 
 <span>Valid values</span>
 </h4>
 
-* `?_since%3D2026-04-10T03%3A00%3A00-04%3A00%26_until%3D2026-08-10T06%3A00%3A00-04%3A00`
+* `?_since=2026-04-10T00:00:00-04:00&_until=2026-08-10T00:00:00-04:00`
 * **Why:** The _until datetime is after the _since datetime. Both datetimes follow the ISO format and include time zones.
 {:.usa-list--unstyled style="margin-top: 1rem;"}
 
@@ -130,7 +128,7 @@ Use the _since and _until parameters together to specify a date range (i.e., to 
 <span>Invalid values, but the job still runs</span>
 </h4>
 
-* `?_since%3D2026-04-10T16%3A00%3A00%2B00%3A00%26_until%3D3000-10-10T16%3A00%3A00%2B00%3A00`
+* `?_since=2026-04-10T00:00:00-04:00&_until=3000-10-10T00:00:00-04:00`
 * **Why:** The _until datetime is in the future. The job runs, and the value is replaced with the current date.
 {:.usa-list--unstyled style="margin-top: 1rem;"}
 
@@ -139,11 +137,11 @@ Use the _since and _until parameters together to specify a date range (i.e., to 
 <span>Invalid values, the job fails or returns no data</span>
 </h4>
 
-* `?_since%3D2026-04-10T00%3A00%3A00%26_until%3D2026-04-20T00%3A00%3A00`
+* `?_since=2026-04-10T00:00:00&_until=2026-04-20T00:00:00`
 * **Why:** The datetimes have no time zone.
 {:.usa-list--unstyled style="margin-top: 1rem;"}
 
-* `?_since%3D2026-08-10T09%3A00%3A00-04%3A00%26_until%3D2026-04-10T07%3A00%3A00-04%3A00`
+* `?_since=2026-08-10T00:00:00-04:00&_until=2026-04-10T00:00:00-04:00`
 * **Why:** The _until datetime is before the _since datetime.
 {:.usa-list--unstyled style="margin-top: 2rem;"}
 
@@ -151,10 +149,10 @@ Use the _since and _until parameters together to specify a date range (i.e., to 
 
 #### Using the _since parameter only
 
-`GET /api/v3/fhir/Patient/$export?_since=2026-07-01T00%3A00%3A00.000-04%3A00`
+`GET /api/v3/fhir/Patient/$export?_since=2026-07-01T00:00:00-04:00`
 
 {% capture curlSnippet %}{% raw %}
-curl -i "https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/\$export?_since=2026-07-01T00%3A00%3A00.000-04%3A00" \
+curl -i "https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/\$export?_since=2026-07-01T00:00:00-04:00" \
     -H "Accept: application/fhir+json" \
     -H "Prefer: respond-async" \
     -H "Authorization: Bearer ${BEARER_TOKEN}"
@@ -163,10 +161,10 @@ curl -i "https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/\$export?_since=2026-0
 
 #### Using the _until parameter only
 
-`GET /api/v3/fhir/Patient/$export?_until=2026-09-01T00%3A00%3A00.000-04%3A00`
+`GET /api/v3/fhir/Patient/$export?_until=2026-09-01T00:00:00-04:00`
 
 {% capture curlSnippet %}{% raw %}
-curl -i "https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/\$export?_until=2026-09-01T00%3A00%3A00.000-04%3A00" \
+curl -i "https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/\$export?_until=2026-09-01T00:00:00-04:00" \
     -H "Accept: application/fhir+json" \
     -H "Prefer: respond-async" \
     -H "Authorization: Bearer ${BEARER_TOKEN}"
@@ -175,10 +173,10 @@ curl -i "https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/\$export?_until=2026-0
 
 #### Using both the _since and _until parameters
 
-`GET /api/v3/fhir/Patient/$export?_since=2026-04-01T00%3A00%3A00.000-04%3A00&_until=2026-09-01T00%3A00%3A00.000-04%3A00`
+`GET /api/v3/fhir/Patient/$export?_since=2026-04-01T00:00:00-04:00&_until=2026-09-01T00:00:00-04:00`
 
 {% capture curlSnippet %}{% raw %}
-curl -i "https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/\$export?_since=2026-04-01T00%3A00%3A00.000-04%3A00&_until=2026-09-01T00%3A00%3A00.000-04%3A00" \
+curl -i "https://sandbox.ab2d.cms.gov/api/v3/fhir/Patient/\$export?_since=2026-04-01T00:00:00-04:00&_until=2026-09-01T00:00:00-04:00" \
     -H "Accept: application/fhir+json" \
     -H "Prefer: respond-async" \
     -H "Authorization: Bearer ${BEARER_TOKEN}"
